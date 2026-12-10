@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MSGO — Appui administratif & community management à Soissons</title>
+    <meta
+      name="description"
+      content="Libérez-vous de la charge administrative et boostez votre visibilité. Accompagnement sur-mesure pour artisans, commerçants et TPE de l'Aisne et de l'Oise."
+    />
+    <link rel="canonical" href="https://www.msgo.fr/" />
+
+    <meta
+      property="og:title"
+      content="MSGO — Libérez-vous de la charge administrative"
+    />
+    <meta
+      property="og:description"
+      content="Accompagnement sur-mesure pour les pros de l'Aisne et de l'Oise."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#E35D3C" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <!-- SVG sprite (icônes Heroicons, inline, zéro requête) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol
+          id="i-calendar"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </symbol>
+        <symbol
+          id="i-arrow-right"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </symbol>
+        <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"
+          />
+        </symbol>
+        <symbol
+          id="i-check"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="20 6 9 17 4 12" />
+        </symbol>
+        <symbol
+          id="i-shield"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z" />
+        </symbol>
+        <symbol
+          id="i-clock"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 15 15" />
+        </symbol>
+        <symbol
+          id="i-badge"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="9" r="6" />
+          <path d="M8.5 14L7 22l5-3 5 3-1.5-8" />
+        </symbol>
+        <symbol
+          id="i-menu"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </symbol>
+        <symbol
+          id="i-close"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ============ AVERTISSEMENT MVP ============ -->
+    <div class="mvp-banner" id="mvp-banner" role="status">
+      <p>
+        <strong>⚠️ Projet privé (MVP)</strong> — Conçu par
+        <a href="https://www.alicia-gpt.com/" target="_blank" rel="noopener"
+          >AlicIA-GPT</a
+        >. Démonstration ·
+        <a href="mailto:contact@alicia-gpt.com">contact@alicia-gpt.com</a>
+      </p>
+    </div>
+
+    <!-- ============ HEADER ============ -->
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <a href="#" class="header__logo" aria-label="MSGO — Accueil">
+          <span class="header__logo-mark">M</span>
+          <span class="header__logo-text"
+            >MSGO<small>Mégane Sangaria</small></span
+          >
+        </a>
+        <nav class="header__nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a href="#contact" class="btn btn--primary btn--sm header__cta">
+          <svg class="btn__icon" aria-hidden="true">
+            <use href="#i-calendar" />
+          </svg>
+          Appel découverte
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <p class="eyebrow">
+              <span class="eyebrow__dot"></span>
+              Consultante digitale & appui administratif — Soissons
+            </p>
+            <h1 id="hero-title" class="hero__title">
+              Libérez-vous de la charge administrative<br />
+              <span class="hero__title-accent"
+                >et faites briller votre entreprise</span
+              >
+            </h1>
+            <p class="hero__subtitle">
+              Un accompagnement sur-mesure pour les entrepreneurs, artisans et
+              commerçants de l'Aisne et de l'Oise qui veulent gagner du temps et
+              booster leur visibilité.
+            </p>
+
+            <div class="hero__actions">
+              <a
+                href="#contact"
+                class="btn btn--primary btn--lg"
+                data-cta="primary"
+              >
+                <svg class="btn__icon" aria-hidden="true">
+                  <use href="#i-calendar" />
+                </svg>
+                Réserver mon appel découverte
+              </a>
+              <a
+                href="#services"
+                class="btn btn--ghost btn--lg"
+                data-cta="secondary"
+              >
+                Découvrir les formules
+                <svg class="btn__icon" aria-hidden="true">
+                  <use href="#i-arrow-right" />
+                </svg>
+              </a>
+            </div>
+
+            <ul class="hero__badges" aria-label="Preuves de confiance">
+              <li class="badge">
+                <svg class="badge__icon" aria-hidden="true">
+                  <use href="#i-star" />
+                </svg>
+                <span><strong>5/5</strong> — avis vérifiés</span>
+              </li>
+              <li class="badge">
+                <svg class="badge__icon" aria-hidden="true">
+                  <use href="#i-badge" />
+                </svg>
+                <span>Couveuse BGE Picardie</span>
+              </li>
+              <li class="badge">
+                <svg class="badge__icon" aria-hidden="true">
+                  <use href="#i-clock" />
+                </svg>
+                <span><strong>+10 ans</strong> d'expertise</span>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="hero__media">
+            <div class="hero__media-frame">
+              <img
+                src="assets/megane-portrait.png"
+                alt="Portrait de Mégane Sangaria, consultante digitale à Soissons"
+                width="480"
+                height="600"
+                loading="eager"
+              />
+            </div>
+            <figcaption class="hero__media-caption">
+              <span class="hero__media-dot"></span>
+              Disponible pour de nouveaux projets
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ CTA STICKY MOBILE ============ -->
+      <div class="cta-sticky" aria-hidden="false">
+        <a href="#contact" class="btn btn--primary btn--block">
+          <svg class="btn__icon" aria-hidden="true">
+            <use href="#i-calendar" />
+          </svg>
+          Réserver mon appel découverte
+        </a>
+      </div>
+
+      <!-- ============ SERVICES ============ -->
+      <section
+        class="section section--soft"
+        id="services"
+        aria-labelledby="services-title"
+      >
+        <div class="container">
+          <header class="section__head">
+            <p class="eyebrow">Nos services</p>
+            <h2 id="services-title" class="section__title">
+              Deux expertises, un seul interlocuteur
+            </h2>
+            <p class="section__intro">
+              Une double casquette unique pour libérer votre temps et faire
+              rayonner votre marque locale.
+            </p>
+          </header>
+
+          <div class="grid grid--3">
+            <article class="card card--service">
+              <div class="card__icon" aria-hidden="true">
+                <svg><use href="#i-clock" /></svg>
+              </div>
+              <h3>Appui administratif</h3>
+              <p>
+                Gestion du courrier, suivi des devis et factures, organisation
+                du quotidien : vous vous concentrez sur votre métier.
+              </p>
+              <ul class="card__list">
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg> Suivi de
+                  dossiers clients
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg> Gestion
+                  des relances
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg>
+                  Organisation administrative
+                </li>
+              </ul>
+            </article>
+
+            <article class="card card--service">
+              <div class="card__icon" aria-hidden="true">
+                <svg><use href="#i-star" /></svg>
+              </div>
+              <h3>Community Management</h3>
+              <p>
+                Création de contenus visuels et animation de vos réseaux sociaux
+                pour faire rayonner votre marque locale sur Instagram et
+                Facebook.
+              </p>
+              <ul class="card__list">
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg> Création
+                  de contenus
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg>
+                  Calendrier éditorial
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg>
+                  Animation de communauté
+                </li>
+              </ul>
+            </article>
+
+            <article class="card card--service card--featured">
+              <div class="card__icon" aria-hidden="true">
+                <svg><use href="#i-shield" /></svg>
+              </div>
+              <h3>Accompagnement global</h3>
+              <p>
+                La double casquette : administratif + digital. Un seul
+                interlocuteur pour libérer votre charge mentale et booster votre
+                visibilité.
+              </p>
+              <ul class="card__list">
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg> Formule
+                  tout-en-un
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg> Suivi
+                  sur-mesure
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check" /></svg>
+                  Formation à l'autonomie
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ AVIS ============ -->
+      <section class="section" id="avis" aria-labelledby="avis-title">
+        <div class="container">
+          <header class="section__head">
+            <p class="eyebrow">Témoignages</p>
+            <h2 id="avis-title" class="section__title">
+              Ils nous font confiance
+            </h2>
+            <p class="section__intro">
+              Des résultats concrets pour des pros comme vous.
+            </p>
+          </header>
+
+          <div class="reviews-track">
+            <article
+              class="card card--review"
+              itemscope
+              itemtype="https://schema.org/Review"
+            >
+              <div class="review__stars" aria-label="Note 5 sur 5">
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+              </div>
+              <blockquote class="review__quote" itemprop="reviewBody">
+                « J'ai enfin délégué ma gestion administrative et gagné 6 heures
+                par semaine ! »
+              </blockquote>
+              <p class="review__kpi">
+                <strong>6h</strong> gagnées chaque semaine
+              </p>
+              <footer
+                class="review__author"
+                itemprop="author"
+                itemscope
+                itemtype="https://schema.org/Person"
+              >
+                <div class="review__avatar" aria-hidden="true">SL</div>
+                <div class="review__author-info">
+                  <strong itemprop="name">Sophie L.</strong>
+                  <span itemprop="jobTitle">Commerçante — Soissons</span>
+                </div>
+              </footer>
+            </article>
+
+            <article
+              class="card card--review"
+              itemscope
+              itemtype="https://schema.org/Review"
+            >
+              <div class="review__stars" aria-label="Note 5 sur 5">
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+              </div>
+              <blockquote class="review__quote" itemprop="reviewBody">
+                « Mes réseaux sociaux ont explosé et je n'ai plus à y penser. Un
+                vrai soulagement. »
+              </blockquote>
+              <p class="review__kpi">
+                <strong>+40 %</strong> d'engagement Instagram
+              </p>
+              <footer
+                class="review__author"
+                itemprop="author"
+                itemscope
+                itemtype="https://schema.org/Person"
+              >
+                <div class="review__avatar" aria-hidden="true">TR</div>
+                <div class="review__author-info">
+                  <strong itemprop="name">Thomas R.</strong>
+                  <span itemprop="jobTitle">Artisan — Belleu</span>
+                </div>
+              </footer>
+            </article>
+
+            <article
+              class="card card--review"
+              itemscope
+              itemtype="https://schema.org/Review"
+            >
+              <div class="review__stars" aria-label="Note 5 sur 5">
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+                <svg aria-hidden="true"><use href="#i-star" /></svg>
+              </div>
+              <blockquote class="review__quote" itemprop="reviewBody">
+                « Zéro retard dans le suivi de mes dossiers. Je recommande à
+                tous les artisans. »
+              </blockquote>
+              <p class="review__kpi">
+                <strong>0</strong> retard sur les dossiers
+              </p>
+              <footer
+                class="review__author"
+                itemprop="author"
+                itemscope
+                itemtype="https://schema.org/Person"
+              >
+                <div class="review__avatar" aria-hidden="true">MC</div>
+                <div class="review__author-info">
+                  <strong itemprop="name">Marie C.</strong>
+                  <span itemprop="jobTitle">Artisane — Aisne</span>
+                </div>
+              </footer>
+            </article>
+          </div>
+
+          <p class="reviews__note">
+            <svg aria-hidden="true"><use href="#i-badge" /></svg>
+            Avis vérifiés — Couveuse Incubatest BGE Picardie · Google
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ À PROPOS ============ -->
+      <section
+        class="section section--soft"
+        id="apropos"
+        aria-labelledby="apropos-title"
+      >
+        <div class="container about__grid">
+          <figure class="about__media">
+            <img
+              src="assets/megane-portrait.png"
+              alt="Mégane Sangaria, fondatrice de MSGO, à Soissons"
+              width="400"
+              height="500"
+              loading="lazy"
+            />
+          </figure>
+          <div class="about__content">
+            <p class="eyebrow">À propos</p>
+            <h2 id="apropos-title" class="section__title">
+              Mégane Sangaria — votre alliée locale
+            </h2>
+            <p>
+              Basée à Soissons, j'accompagne les entrepreneurs, artisans et
+              commerçants de l'Aisne et de l'Oise dans deux missions
+              complémentaires :
+              <strong>alléger leur charge administrative</strong> et
+              <strong>faire rayonner leur marque sur les réseaux sociaux</strong
+              >.
+            </p>
+            <p>
+              Mon approche : un accompagnement humain, transparent et
+              sur-mesure. Pas de jargon, pas de formule magique — des résultats
+              concrets et une vraie relation de confiance.
+            </p>
+            <p class="about__signature">
+              <svg aria-hidden="true"><use href="#i-shield" /></svg>
+              Made in Soissons 🇫🇷
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="container container--narrow">
+          <header class="section__head">
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title" class="section__title">Questions fréquentes</h2>
+            <p class="section__intro">
+              Tout ce que vous devez savoir avant de nous contacter.
+            </p>
+          </header>
+
+          <details class="faq">
+            <summary>
+              <span>Quels sont vos tarifs pour un accompagnement ?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Nos formules sont proposées au forfait ou au taux horaire. Un
+              devis sur-mesure, sans engagement, est établi après l'appel
+              découverte gratuit.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>
+              <span>Sous quel délai pouvez-vous intervenir ?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <p>Démarrage sous 48 à 72 h après validation du besoin.</p>
+          </details>
+
+          <details class="faq">
+            <summary>
+              <span
+                >Je ne suis pas à l'aise avec les outils digitaux. Est-ce un
+                problème ?</span
+              >
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Absolument pas : nous vous accompagnons pas à pas et vous formons
+              pour devenir autonome.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>
+              <span
+                >Vos prestations imposent-elles un engagement sur la durée
+                ?</span
+              >
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Non — prestations ponctuelles ou récurrentes, sans engagement de
+              longue durée contraignant.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>
+              <span>Intervenez-vous sur site à Soissons, Aisne et Oise ?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Oui : accompagnement à distance ou dans vos locaux (Soissons,
+              Belleu, Aisne, Oise).
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>
+              <span
+                >Comment un assistant administratif soulage-t-il les artisans
+                locaux ?</span
+              >
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Gestion du courrier, suivi devis/factures, organisation du
+              quotidien — vous vous concentrez sur votre métier.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>
+              <span
+                >Proposez-vous la création de contenus visuels pour les TPE
+                ?</span
+              >
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Oui — double casquette digitale et administrative pour faire
+              rayonner votre marque locale sur Instagram et Facebook.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>
+              <span
+                >Quels types de documents puis-je vous déléguer en sécurité
+                ?</span
+              >
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Liste claire des processus pris en charge + garanties de
+              confidentialité des données (NDA possible).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section
+        class="section section--soft"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="container container--narrow">
+          <header class="section__head section__head--center">
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title" class="section__title">
+              Discutons de votre projet
+            </h2>
+            <p class="section__intro">
+              Réponse garantie sous 24 à 48 h ouvrées.
+            </p>
+          </header>
+
+          <form class="form" id="contact-form" novalidate>
+            <div class="form__row">
+              <div class="field">
+                <label for="name"
+                  >Prénom et Nom <span class="req">*</span></label
+                >
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Marie Dubois"
+                  required
+                  aria-required="true"
+                />
+                <p class="field__error" id="name-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="email"
+                  >Adresse email <span class="req">*</span></label
+                >
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="marie@exemple.fr"
+                  required
+                  aria-required="true"
+                />
+                <p class="field__error" id="email-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="phone"
+                >Téléphone <span class="opt">(optionnel)</span></label
+              >
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="06 12 34 56 78"
+              />
+              <p class="field__error" id="phone-error" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="field field--choices">
+              <legend>Votre besoin principal <span class="req">*</span></legend>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="need" value="admin" required />
+                  <span class="choice__body">
+                    <span class="choice__title">Appui administratif</span>
+                    <span class="choice__desc"
+                      >Gestion, suivi, organisation</span
+                    >
+                  </span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="need" value="social" />
+                  <span class="choice__body">
+                    <span class="choice__title">Réseaux sociaux</span>
+                    <span class="choice__desc">Contenus & animation</span>
+                  </span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="need" value="global" />
+                  <span class="choice__body">
+                    <span class="choice__title">Accompagnement global</span>
+                    <span class="choice__desc">Les deux expertises</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="message"
+                >Votre message <span class="opt">(optionnel)</span></label
+              >
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Décrivez rapidement votre activité et vos besoins…"
+              ></textarea>
+            </div>
+
+            <!-- Honeypot -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Site web</label>
+              <input
+                id="website"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn--primary btn--lg btn--block"
+              id="submit-btn"
+            >
+              <span class="btn__label">Envoyer ma demande</span>
+              <svg class="btn__icon" aria-hidden="true">
+                <use href="#i-arrow-right" />
+              </svg>
+            </button>
+
+            <p
+              class="form__status"
+              id="form-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div class="footer__col footer__col--brand">
+          <a
+            href="#"
+            class="header__logo header__logo--light"
+            aria-label="MSGO — Accueil"
+          >
+            <span class="header__logo-mark">M</span>
+            <span class="header__logo-text"
+              >MSGO<small>Mégane Sangaria</small></span
+            >
+          </a>
+          <p class="footer__tagline">
+            Libérez-vous de la charge administrative et faites briller votre
+            entreprise.
+          </p>
+          <p class="footer__loc">📍 Soissons · Aisne · Oise</p>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__subtitle">Navigation</h3>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#avis">Avis clients</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__subtitle">Suivez-nous</h3>
+          <ul class="footer__social">
+            <li>
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Facebook <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Instagram <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn <span aria-hidden="true">↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__subtitle">Contact</h3>
+          <ul class="footer__contact">
+            <li>
+              <a href="mailto:msgocontact@gmail.com">msgocontact@gmail.com</a>
+            </li>
+            <li><a href="tel:+33600000000">06 00 00 00 00</a></li>
+          </ul>
+          <h3 class="footer__subtitle footer__subtitle--mt">Informations</h3>
+          <ul>
+            <li><a href="/mentions-legales.html">Mentions légales</a></li>
+            <li>
+              <a href="/politique-confidentialite.html">Confidentialité</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom container">
+        <p>© 2026 MSGO — Mégane Sangaria. Tous droits réservés.</p>
+        <p class="footer__signature">
+          Made in Soissons 🇫🇷 · Conçu par
+          <a
+            href="https://www.alicia-gpt.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >AlicIA-GPT</a
+          >
+        </p>
+      </div>
+    </footer>
+
+    <!-- ============ BANNIÈRE COOKIES ============ -->
+    <div
+      class="cookie"
+      id="cookie-banner"
+      role="dialog"
+      aria-labelledby="cookie-title"
+      aria-modal="false"
+      hidden
+    >
+      <div class="cookie__inner">
+        <div class="cookie__content">
+          <h2 id="cookie-title" class="cookie__title">
+            🍪 Un cookie avec votre café ?
+          </h2>
+          <p class="cookie__text">
+            Nous utilisons des cookies pour mesurer l'audience et améliorer
+            votre expérience. Vous pouvez accepter ou refuser, sans impact sur
+            la navigation.
+          </p>
+        </div>
+        <div class="cookie__actions">
+          <button
+            type="button"
+            class="btn btn--ghost btn--sm"
+            data-cookie="refuse"
+          >
+            Tout refuser
+          </button>
+          <button
+            type="button"
+            class="btn btn--primary btn--sm"
+            data-cookie="accept"
+          >
+            Tout accepter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ JSON-LD ============ -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "MSGO — Mégane Sangaria",
+        "url": "https://www.msgo.fr/",
+        "email": "msgocontact@gmail.com",
+        "areaServed": ["Soissons", "Aisne", "Oise", "Picardie"],
+        "priceRange": "€€",
+        "founder": { "@type": "Person", "name": "Mégane Sangaria" },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5",
+          "reviewCount": "12",
+          "bestRating": "5"
+        }
+      }
+    </script>
+
+    <script src="js/banner.js" defer></script>
+    <script src="js/hero.js" defer></script>
+    <script src="js/faq.js" defer></script>
+    <script src="js/form.js" defer></script>
+    <script src="js/cookies.js" defer></script>
+  </body>
+</html>

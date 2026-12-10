@@ -1,0 +1,93 @@
+:root {
+  /* Couleurs — palette moderne terracotta + sauge */
+  --c-bg: #fcfaf7;
+  --c-bg-soft: #f4efe8;
+  --c-surface: #ffffff;
+  --c-ink: #171310;
+  --c-ink-soft: #5e5750;
+  --c-ink-muted: #8b837a;
+
+  --c-primary: #e35d3c;
+  --c-primary-dark: #c74525;
+  --c-primary-soft: #fbe7df;
+  --c-primary-glow: rgba(227, 93, 60, 0.22);
+
+  --c-accent: #4f7a64;
+  --c-accent-soft: #dde9e2;
+
+  --c-success: #1d7a4c;
+  --c-danger: #c5281c;
+  --c-focus: #2563eb;
+
+  --c-border: #ede7df;
+  --c-border-strong: #d8cfc3;
+
+  /* Typographie */
+  --font-title: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-11: 0.6875rem;
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-32: 2rem;
+  --fs-40: 2.5rem;
+  --fs-56: 3.5rem;
+  --fs-72: 4.5rem;
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.25;
+  --lh-body: 1.65;
+  --ls-tight: -0.03em;
+  --ls-wide: 0.08em;
+
+  /* Espacements */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+
+  /* Rayons & ombres */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-full: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(23, 19, 16, 0.04);
+  --shadow-sm: 0 2px 8px rgba(23, 19, 16, 0.05);
+  --shadow-md: 0 8px 24px rgba(23, 19, 16, 0.08);
+  --shadow-lg: 0 20px 48px rgba(23, 19, 16, 0.12);
+  --shadow-glow: 0 12px 32px var(--c-primary-glow);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 140ms var(--ease);
+  --t: 220ms var(--ease);
+  --t-slow: 400ms var(--ease);
+
+  /* Layout */
+  --container: 1160px;
+  --container-narrow: 760px;
+  --header-h: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
